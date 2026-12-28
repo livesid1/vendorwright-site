@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Free retailer deduction checker: Vendorwright</title>
+<meta name="description" content="Check a spreadsheet of retailer deductions for lines worth disputing. It runs in your browser and your file is not uploaded.">
+<link rel="canonical" href="https://vendorwright.com/check.html">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="checker.js" defer></script>
+<script src="xlsx.js" defer></script>
+<script src="rules.js" defer></script>
+<script src="check-page.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html">Vendorwright</a>
+  <nav aria-label="Main"><a href="guides.html">Guides</a><a href="index.html#fees">Fees</a><a class="keep" href="mailto:hello@vendorwright.com">Contact</a></nav>
+</div></header>
+<main class="wrap tool">
+  <h1>Check your retailer deductions</h1>
+  <p class="lead">Choose an Excel or CSV file of deductions. The check runs in this browser tab and your file is not uploaded.</p>
+  <div class="drop" id="drop">
+    <label class="btn" for="file">Choose file</label>
+    <input class="hide" type="file" id="file" accept=".xlsx,.xlsm,.csv,.tsv,.txt,text/csv">
+    <span>or drop it here</span>
+    <span class="links"><a href="deductions-template.csv" download>Download the template</a> <button type="button" class="link" id="sample">Try sample data</button></span>
+  </div>
+  <p id="status" role="status"></p>
+  <p id="ask" class="ask" hidden></p>
+  <div id="result" hidden>
+    <h2 id="title" tabindex="-1">Result</h2>
+    <div class="report sum"><table id="totals"></table></div>
+    <p><button type="button" class="btn" id="save">Download result</button> <a href="mailto:hello@vendorwright.com?subject=Deduction%20review">Ask us to prepare these</a></p>
+    <div class="report"><table id="lines"></table></div>
+    <p class="note">This is a first screening of your own records, not legal advice. Have a person check every line before you file or drop it. Check filing dates with the retailer before you rely on them.</p>
+  </div>
+  <h2>What to put in the file</h2>
+  <p><strong>Amazon vendors:</strong> the remittance export should work as it is. In Vendor Central, open Payments, then Remittance, then Export to a spreadsheet. We built this from two public samples, not from a UK account, so if yours does not open, <a href="mailto:hello@vendorwright.com?subject=Amazon%20remittance">tell us</a>. A remittance has no unit counts, so it shows which deductions need proof, not which are wrong. We have filing rules for Amazon UK, not for Amazon US yet.</p>
+  <p>For any other file, deduction amount and date are required. If there is no retailer column, we ask. The more proof columns you fill in, the more lines it can decide. Invoice Date, Claim Date and Ship Date help it work out filing windows. Without a deduction code, it decides only plain reasons such as Shortage, Price difference or Late ASN. If you include a Status column, only lines that are blank, open or new are decided.</p>
+  <div class="report"><table>
+    <thead><tr><th scope="col">Deduction type</th><th scope="col">Columns that decide it</th></tr></thead>
+    <tbody>
+      <tr><td>Shortage</td><td>Qty Invoiced, Qty Delivered, Price Invoiced</td></tr>
+      <tr><td>Price difference</td><td>Price Invoiced, Price Agreed, Qty Invoiced</td></tr>
+      <tr><td>Late ship notice (ASN)</td><td>ASN Sent, Delivered</td></tr>
+      <tr><td>Promotion or allowance</td><td>Promo Agreed (yes or no)</td></tr>
+      <tr><td>Charged twice</td><td>Invoice, PO, Code, Reason, Deduction Amount</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Amounts can be in US dollars or pounds, one currency per file. Dates can be day first or month first. If the file does not show which, we ask. In Excel, the first visible sheet with data is used.</p>
+</main>
+<footer><div class="wrap"><span>Vendorwright, India</span><span><a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a></span><span>Not affiliated with any retailer</span></div></footer>
+</body>
+</html>
